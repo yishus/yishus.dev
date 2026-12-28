@@ -1,8 +1,7 @@
-<title>My Top 10 Board Games of All-Time | 2022 Edition</title>
-
-# My Top 10 Board Games of All-Time | 2022 Edition
-
-<time datetime="2022-12-22">22 Dec 2022</time>
+---
+title: "My Top 10 Board Games of All-Time | 2022 Edition"
+date: 2022-12-22
+---
 
 Funny thing board gamers like to do, at the end of each year they rank every games they've ever played and check to see if how the games stand have changed across the years. Board games tend to remain favourites for years, so it didn't really make sense for people to do their favourite game released that year (which also differs based on language, availability). [I'm](https://boardgamegeek.com/user/yishus) joining in the fun this year, and thanks to the good folks at [Pub Meeple](https://www.pubmeeple.com/ranking-engine) for the ranking engine, my list for 2022:
 

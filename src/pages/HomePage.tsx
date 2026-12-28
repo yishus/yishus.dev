@@ -1,43 +1,33 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yishu See</title>
-    <link rel="stylesheet" href="./styles/main.css" />
-    <script src="./main.js" defer></script>
-  </head>
-  <body>
-    <main class="landing">
+import Page, { NavItems } from "../Page";
+
+const HomePage = () => {
+  return (
+    <Page
+      title="Yishu See"
+      description="Personal website of Yishu See — tool design, programming languages, puzzles, board games, and coffee."
+      canonicalPath="/"
+      hideNav
+      mainClassName="landing"
+    >
       <header>
         <div>
           <h1>Yishu See</h1>
-          <nav>
+          <nav aria-label="Main navigation">
             <ul>
-              <li>
-                <a href="/notes">Notes</a>
-              </li>
-              <li>
-                <a href="/writing">Writing</a>
-              </li>
-              <li>
-                <a href="/good">Good stuff</a>
-              </li>
-              <li>
-                <button id="theme-toggle" aria-label="Toggle dark mode">
-                  <span id="theme-icon">☀️</span>
-                </button>
-              </li>
+              <NavItems />
             </ul>
           </nav>
         </div>
         <img
           alt="Picture of Yishu See"
-          class="circle-img"
-          src="./images/who_is_this.jpg"
+          className="circle-img"
+          src="/images/who_is_this.jpg"
+          width={150}
+          height={150}
+          decoding="async"
         />
       </header>
-      <h3>About</h3>
+      <h2>About</h2>
       <p>
         My name is Yishu (like a GitHub <i>issue</i>). My interest lies in tool
         design which has led me to explore areas such as programming languages
@@ -53,11 +43,11 @@
         Singapore, concentrating on human-computer interaction.
       </p>
       <p>
-        I run a
+        I run a{" "}
         <a href="https://www.instagram.com/figment.coffee">weekend cafe</a> at
-        home.<!-- and occasional meetup Weird Computing</p> -->
+        home.
       </p>
-      <h4>Highlights</h4>
+      <h3>Highlights</h3>
       <ul>
         <li>
           <a href="https://www.recurse.com/">Recurse Center</a> (2020) where I
@@ -68,8 +58,8 @@
           (2019)
         </li>
       </ul>
-      <h4>Interests</h4>
-      <p>I'm always excited to talk about:</p>
+      <h3>Interests</h3>
+      <p>I&apos;m always excited to talk about:</p>
       <ul>
         <li>
           Tools. Especially personal knowledge management, spaced repetition and
@@ -77,30 +67,26 @@
         </li>
         <li>Programming language and type system</li>
         <li>
-          Puzzles. I'm a regular attendant at
+          Puzzles. I&apos;m a regular attendant at{" "}
           <a href="https://puzzledpint.org/">Puzzled Pint</a> and participated
           in the CMU Puzzle Hunt 2025 and supported the Singapore team at MIT
           Mystery Hunt.
         </li>
         <li>Malleable software, server driven UI</li>
         <li>
-          Board games. I own 92 and have
+          Board games. I own 92 and have{" "}
           <a href="https://boardgamegeek.com/profile/yishus">recorded</a> plays
           of 382 games. My favorite mechanism is dice selection.
         </li>
         <li>Climbing, speed cubing, science of food making and coffee</li>
       </ul>
-      <h4>Misc</h4>
+      <h3>Misc</h3>
       <p>
-        This website is made as simple as possible and you can see its history
+        This website is made as simple as possible and you can see its history{" "}
         <a href="https://github.com/yishus/yishus.dev">here</a>.
       </p>
-    </main>
-    <footer>
-      <ul>
-        <li><a href="https://github.com/yishus">github</a></li>
-        <li><a href="https://twitter.com/yishusee">twitter</a></li>
-      </ul>
-    </footer>
-  </body>
-</html>
+    </Page>
+  );
+};
+
+export default HomePage;

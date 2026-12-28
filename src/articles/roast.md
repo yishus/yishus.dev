@@ -1,15 +1,13 @@
-<title>Taking Roast for a spin</title>
-
-# Taking Roast for a spin
-
-<time datetime="2025-11-18">18 Nov 2025</time>
+---
+title: Taking Roast for a spin
+date: 2025-11-18
+---
 
 A while ago, a friend introduced me to [Roast](https://github.com/Shopify/roast)[^1], an open source framework that describes itself as "_[a] convention-oriented framework for creating structured AI workflows._". I tried to understand where it sits within today's aggressively crowded ecosystem of AI frameworks, especially now that many of them have pivoted toward branding themselves as "agent frameworks".
 
 My own understanding of agents was vague. After going through a number of explanations, the clearest and most concrete definition I found was Simon Willison's: "[An LLM agent runs tools in a loop to achieve a goal.](https://simonwillison.net/2025/Sep/18/agents/)" That at least provides a workable mental model.
 
-![Screenshot of google search
-        for 'are ai agents just scripts](../images/what_are_agents.png) <small>Still believe this to be true.</small>
+![Screenshot of google search for 'are ai agents just scripts'](/images/what_are_agents.png) <small>Still believe this to be true.</small>
 
 I asked LLMs what are the differences between agents and workflows:
 
@@ -220,7 +218,7 @@ Output:
 
 It looks pretty good! There were small errors like hallucination of the `ListFiles` tool and the incorrect syntax for the command execution step in `scaffold_project`. But otherwise I ran it and could get a decent looking app, before I got rate limited at the `implement_board_ui` step.
 
-![Screenshot of checkers app created by the workflow with title 'Welcome to the Checkers Game'](../images/welcome_to_the_checkers_game.png)
+![Screenshot of checkers app created by the workflow with title 'Welcome to the Checkers Game'](/images/welcome_to_the_checkers_game.png)
 
 ## Barbecue: Replicating Roast
 

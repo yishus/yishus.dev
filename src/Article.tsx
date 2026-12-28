@@ -2,57 +2,124 @@ import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { coldarkDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import {
+  extractNodeText,
+  formatDate,
+  slugify,
+  uniqueSlug,
+  type ImageDimension,
+} from "./utils";
 
-interface NoteProps {
+interface ArticleProps {
   markdownContent: string;
+  title?: string;
+  date?: string;
+  headingLevel?: "h1" | "h2";
+  headingId?: string;
+  usedIds?: Map<string, number>;
+  imageDimensions?: Record<string, ImageDimension>;
 }
 
-const propsToHeaderId = (children: React.ReactNode) => {
-  let headerText: string | undefined;
-  if (Array.isArray(children)) {
-    headerText = children[0].toString();
-  } else {
-    headerText = children == null ? undefined : children.toString();
-  }
-  return headerText
-    ?.toLowerCase()
-    .replace(/ /g, "-")
-    .replace(/[^a-z0-9-]/g, "");
-};
+const Article = ({
+  markdownContent,
+  title,
+  date,
+  headingLevel = "h1",
+  headingId,
+  usedIds,
+  imageDimensions,
+}: ArticleProps) => {
+  const localUsedIds = usedIds ?? new Map<string, number>();
 
-const Article = ({ markdownContent }: NoteProps) => {
+  const renderHeading = (
+    Tag: "h2" | "h3",
+    props: React.ComponentPropsWithoutRef<"h2"> & { node?: unknown },
+  ) => {
+    const { children, node: _node, id, className, ...rest } = props;
+    const isSrOnly = className?.split(/\s+/).includes("sr-only");
+    const resolvedId =
+      id ?? uniqueSlug(slugify(extractNodeText(children)), localUsedIds);
+
+    return (
+      <Tag id={resolvedId} className={className} {...rest}>
+        {children}
+        {!isSrOnly && (
+          <a
+            href={`#${resolvedId}`}
+            className="heading-anchor"
+            aria-label="Permalink to this heading"
+          >
+            ¶
+          </a>
+        )}
+      </Tag>
+    );
+  };
+
   return (
     <article>
+      {title &&
+        (headingLevel === "h1" ? (
+          <h1>{title}</h1>
+        ) : (
+          <h2 id={headingId}>
+            {title}
+            {headingId && (
+              <a
+                href={`#${headingId}`}
+                className="heading-anchor"
+                aria-label="Permalink to this heading"
+              >
+                ¶
+              </a>
+            )}
+          </h2>
+        ))}
+      {date && (
+        <p>
+          <time dateTime={date}>{formatDate(date, "short")}</time>
+        </p>
+      )}
       <Markdown
-        rehypePlugins={[rehypeRaw, remarkGfm]}
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw]}
         components={{
           h2(props) {
-            const { children, node, ...rest } = props;
-            const headerId = propsToHeaderId(children) || "";
-            return (
-              <h2 id={headerId} {...rest}>
-                {children}
-                <a href={`#${headerId}`} aria-label="Permalink to this heading">
-                  ¶
-                </a>
-              </h2>
-            );
+            return renderHeading("h2", props);
           },
           h3(props) {
-            const { children, node, ...rest } = props;
-            const headerId = propsToHeaderId(children) || "";
+            return renderHeading("h3", props);
+          },
+          table(props) {
+            const { children, node: _node, ...rest } = props;
             return (
-              <h3 id={headerId} {...rest}>
-                {children}
-                <a href={`#${headerId}`} aria-label="Permalink to this heading">
-                  ¶
-                </a>
-              </h3>
+              <div className="table-wrapper">
+                <table {...rest}>{children}</table>
+              </div>
+            );
+          },
+          img(props) {
+            const { node: _node, src, ...rest } = props;
+            const normalizedSrc = src?.startsWith("../images/")
+              ? src.replace("../images/", "/images/")
+              : src;
+            const dims = normalizedSrc
+              ? imageDimensions?.[normalizedSrc]
+              : undefined;
+
+            return (
+              <img
+                src={normalizedSrc}
+                width={dims?.width}
+                height={dims?.height}
+                loading="lazy"
+                decoding="async"
+                {...rest}
+              />
             );
           },
           code(props) {
-            const { children, className, node, ...rest } = props;
+            const { children, className, node: _node, ...rest } = props;
             const match = /language-(\w+)/.exec(className || "");
             const language = match ? match[1] : "log";
             const isInline = !String(children).includes("\n");
@@ -67,7 +134,6 @@ const Article = ({ markdownContent }: NoteProps) => {
 
             return (
               <SyntaxHighlighter
-                style={coldarkDark}
                 language={language}
                 PreTag="div"
                 useInlineStyles={false}

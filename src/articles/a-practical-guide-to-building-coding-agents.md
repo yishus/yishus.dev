@@ -1,8 +1,7 @@
-<title>A Practical Guide to Building Coding Agents</title>
-
-# A Practical Guide to Building Coding Agents
-
-<time datetime="2026-02-07">07 Feb 2026</time>
+---
+title: A Practical Guide to Building Coding Agents
+date: 2026-02-07
+---
 
 _Hi to future readers, the models might have improved drastically to the point where strategies discussed here no longer apply. I might or might not update the content here, but I hope that you could still pick up some tips or intuition to working with a large language model. Have fun!_
 

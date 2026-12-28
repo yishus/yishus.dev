@@ -1,8 +1,7 @@
-<title>The case for AI Transpilation</title>
-
-# The case for AI Transpilation
-
-<time datetime="2025-12-01">01 Dec 2025</time>
+---
+title: The case for AI Transpilation
+date: 2025-12-01
+---
 
 I've been thinking about an intermediate representation for AI workflows which I have briefly talked about [here](/roast#workflows-as-output). The premise being a better performing LLM model can generate a set of instructions that a cheaper and more specialized set of models can execute on. We have seen this in prompt engineering where an LLM expands a vague and short prompt into a more detailed one to get better results from another model. But I think this can be taken further by introducing structure into the output.
 

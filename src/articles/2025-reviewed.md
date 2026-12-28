@@ -1,8 +1,7 @@
-<title>2025 Reviewed</title>
-
-# 2025 Reviewed
-
-<time datetime="2026-01-06">06 jan 2026</time>
+---
+title: 2025 Reviewed
+date: 2026-01-06
+---
 
 Hey it's a new year! We don't quite have seasons here which would have helped with marking time passed, but still a new year feels good, like an opportunity for a new start. I'm not expecting anyone other than my close friends to be reading this, so if you're new, thanks for coming! And reach out to me to say hello!
 

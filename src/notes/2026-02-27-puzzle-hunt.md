@@ -1,6 +1,7 @@
-## Puzzle Hunts
-
-<time datetime="2026-02-27">27 Feb 2026</time>
+---
+title: Puzzle Hunts
+date: 2026-02-27
+---
 
 I joined the MIT Mystery Hunt remotely this year as part of Spore Giant, a team with hunters primarily based in Singapore. It was a blast watching the experts on the team blasting their way through puzzles, most memorable being a puzzle we unlocked at around 2am local time with a piece detailing a debrief for a contract bridge competition. It was solved in close to 10 minutes, with about 5 hunters with deep understanding of bridge strategies and notation.
 
