@@ -27,6 +27,9 @@ const GoodPage = () => {
         <li>
           <a href="https://typst.app">Typst</a>
         </li>
+        <li>
+          <a href="https://danluu.com/game/qwertyuiop">QWERTYUIOP</a>
+        </li>
       </ul>
     </Page>
   );
